@@ -1,5 +1,7 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
+import SideMenu from "../components/sideMenu/sideMenu";
+import TopMenu from "@/components/topMenu/topMenu";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -11,7 +13,15 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={`${inter.className} `}>
+        <div className="flex w-full">
+          <SideMenu />
+          <div className="w-full">
+            <TopMenu />
+            <div className="w-full flex justify-center">{children}</div>
+          </div>
+        </div>
+      </body>
     </html>
   );
 }
