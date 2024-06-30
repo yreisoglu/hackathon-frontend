@@ -3,11 +3,16 @@ import { Button, Modal, Steps, Select, Input, Card, Checkbox } from "antd";
 import { useEffect, useState } from "react";
 import TableAntD from "../components/table/table";
 import DonutChart from "@/components/charts/donutChart";
-import { DaysOfWeek } from "./days-of-week";
+import DaysOfWeek from "./days-of-week";
 import Slider from "@/components/slider/slider";
 import SliderSingle from "@/components/slider/sliderSingle";
-import { IconsOfWeek } from "./icons-of-week";
-import { getTags, postDescriptionOutput, postTagOutput } from "@/apis/apis";
+import IconsOfWeek from "./icons-of-week";
+import {
+  generateAd,
+  getTags,
+  postDescriptionOutput,
+  postTagOutput,
+} from "@/apis/apis";
 import {
   FacebookTemp,
   InstaTemp,
@@ -25,6 +30,12 @@ export default function Home() {
   const [description, setDescription] = useState("");
   const [isSingleAd, setIsSingleAd] = useState(false);
   const [descriptionResponse, setDescriptionResponse] = useState({});
+  const [generateAdResponse, setGenerateAdResponse] = useState({});
+
+  const [age, setAge] = useState(0);
+  const [budget, setBudget] = useState(0);
+  const [days, setDays] = useState([]);
+  const [platforms, setPlatforms] = useState([]);
 
   useEffect(() => {
     const fetchTags = async () => {
@@ -34,6 +45,13 @@ export default function Home() {
 
     fetchTags();
   }, []);
+
+  useEffect(() => {
+    setAge(descriptionResponse?.targetAudienceAge?.value);
+    setBudget(descriptionResponse?.budget?.value);
+    setDays(descriptionResponse?.days?.value);
+    setPlatforms(descriptionResponse?.platforms?.value);
+  }, [descriptionResponse]);
 
   useEffect(() => {
     if (selectedTag) {
@@ -80,7 +98,7 @@ export default function Home() {
                 .toLowerCase()
                 .localeCompare((optionB?.label ?? "").toLowerCase())
             }
-            options={tags.map((tag) => ({
+            options={tags?.map((tag) => ({
               value: tag,
               label: tag,
             }))}
@@ -142,7 +160,7 @@ export default function Home() {
         <div className="mt-5 w-full space-y-8">
           <div className="w-full flex items-start justify-between">
             <div className="relative w-2/5">
-              <Slider value={descriptionResponse?.targetAudienceAge?.value} />
+              <Slider value={age} onChangeCallback={setAge} />
             </div>
             <Card
               size="small"
@@ -156,7 +174,7 @@ export default function Home() {
           </div>
           <div className="w-full flex items-start justify-between">
             <div className="relative w-2/5">
-              <SliderSingle value={descriptionResponse?.budget?.value} />
+              <SliderSingle value={budget} onChangeCallback={setBudget} />
             </div>
             <Card
               size="small"
@@ -169,7 +187,7 @@ export default function Home() {
             </Card>
           </div>
           <div className="w-full flex items-start justify-between">
-            <DaysOfWeek value={descriptionResponse?.days?.value} />
+            <DaysOfWeek value={days} onChangeCallback={setDays} />
             <Card
               size="small"
               title="Suggested days"
@@ -181,7 +199,7 @@ export default function Home() {
             </Card>
           </div>
           <div className="w-full flex items-start justify-between">
-            <IconsOfWeek value={descriptionResponse?.platforms?.value} />
+            <IconsOfWeek value={platforms} onChangeCallback={setPlatforms} />
             <Card
               size="small"
               title="Suggested platforms"
@@ -207,18 +225,57 @@ export default function Home() {
       title: "Edit ads template",
       content: (
         <div className="mt-5 w-full flex justify-around">
-          <div className="flex flex-col items-center ">
-            <Facebook className="w-[30px] mb-4 text-blue-600" />
-            <FacebookTemp />
-          </div>
-          <div className="flex flex-col items-center ">
-            <Instagram className="w-[30px] mb-4 text-pink-400" />
-            <InstaTemp />
-          </div>
-          <div className="flex flex-col items-center ">
-            <Twitter className="w-[30px] mb-4 text-blue-400" />
-            <TwitterTemp />
-          </div>
+          {generateAdResponse?.Facebook && (
+            <div className="flex flex-col items-center ">
+              <Facebook className="w-[30px] mb-4 text-blue-600" />
+              <FacebookTemp
+                data={generateAdResponse?.Facebook}
+                prevDataObj={{
+                  description,
+                  selectedTag,
+                  isSingleAd,
+                  budget,
+                  days,
+                  age,
+                  platforms,
+                }}
+              />
+            </div>
+          )}
+          {generateAdResponse?.Instagram && (
+            <div className="flex flex-col items-center ">
+              <Instagram className="w-[30px] mb-4 text-pink-400" />
+              <InstaTemp
+                data={generateAdResponse?.Instagram}
+                prevDataObj={{
+                  description,
+                  selectedTag,
+                  isSingleAd,
+                  budget,
+                  days,
+                  age,
+                  platforms,
+                }}
+              />
+            </div>
+          )}
+          {generateAdResponse?.Twitter && (
+            <div className="flex flex-col items-center ">
+              <Twitter className="w-[30px] mb-4 text-blue-400" />
+              <TwitterTemp
+                data={generateAdResponse?.Twitter}
+                prevDataObj={{
+                  description,
+                  selectedTag,
+                  isSingleAd,
+                  budget,
+                  days,
+                  age,
+                  platforms,
+                }}
+              />
+            </div>
+          )}
         </div>
       ),
     },
@@ -231,6 +288,23 @@ export default function Home() {
       try {
         const response = await postDescriptionOutput(description, selectedTag);
         setDescriptionResponse(response);
+        console.log(response);
+      } catch (error) {
+        console.error("Error posting description output:", error);
+      }
+    } else if (current === 2) {
+      console.log(description);
+      try {
+        const response = await generateAd(
+          description,
+          selectedTag,
+          isSingleAd,
+          budget,
+          days,
+          age,
+          platforms
+        );
+        setGenerateAdResponse(response);
         console.log(response);
       } catch (error) {
         console.error("Error posting description output:", error);

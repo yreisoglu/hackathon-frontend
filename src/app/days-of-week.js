@@ -1,21 +1,26 @@
 "use client";
+import { useState, useEffect } from "react";
 
-const { useState } = require("react");
-
-const DaysOfWeek = ({ value }) => {
+const DaysOfWeek = ({ value, onChangeCallback }) => {
   const [selectedDays, setSelectedDays] = useState(value);
   const Days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   const normalDayColor = "bg-pink-100";
   const selectedDayColor = "bg-pink-500";
 
+  useEffect(() => {
+    setSelectedDays(value);
+  }, [value]);
+
   const toggleDaySelection = (index) => {
     setSelectedDays((prevSelectedDays) => {
-      if (prevSelectedDays.includes(index)) {
-        return prevSelectedDays.filter((dayIndex) => dayIndex !== index);
-      } else {
-        return [...prevSelectedDays, index];
-      }
+      const newSelectedDays = prevSelectedDays.includes(index)
+        ? prevSelectedDays.filter((dayIndex) => dayIndex !== index)
+        : [...prevSelectedDays, index];
+
+      // onChangeCallback'i burada çağır
+      onChangeCallback(newSelectedDays);
+      return newSelectedDays;
     });
   };
 
@@ -47,6 +52,4 @@ const DaysOfWeek = ({ value }) => {
   );
 };
 
-module.exports = {
-  DaysOfWeek,
-};
+export default DaysOfWeek;

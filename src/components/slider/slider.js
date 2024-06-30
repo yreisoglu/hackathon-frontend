@@ -1,15 +1,25 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Slider } from "antd";
 
-const SliderAntd = ({ value }) => {
+const SliderAntd = ({ value, onChangeCallback }) => {
+  const [sliderValue, setSliderValue] = useState(value);
+
+  useEffect(() => {
+    setSliderValue(value);
+  }, [value]);
+
   const marks = {
     0: 0,
     100: 100,
   };
 
-  const onChange = (checked) => {};
+  const onChange = (newValue) => {
+    setSliderValue(newValue);
+    onChangeCallback(newValue);
+  };
+
   const [disabled, setDisabled] = useState(false);
 
   return (
@@ -17,11 +27,12 @@ const SliderAntd = ({ value }) => {
       <Slider
         marks={marks}
         range
-        defaultValue={value}
+        value={sliderValue}
         disabled={disabled}
         onChange={onChange}
       />
     </>
   );
 };
+
 export default SliderAntd;

@@ -34,7 +34,7 @@ const postTagOutput = async (tag) => {
 
 const postDescriptionOutput = async (description, tag) => {
   try {
-    const response = await axios.post("http://localhost:3001/suggestX", {
+    const response = await axios.post("http://localhost:3001/suggest", {
       description,
       tag,
     });
@@ -45,26 +45,30 @@ const postDescriptionOutput = async (description, tag) => {
   }
 };
 
-const generateAd = async ({
-  isSingleAd = false,
-  budget,
-  currency = "USD",
-  platforms,
+const generateAd = async (
   description,
   tag,
-  year,
-  months,
-}) => {
+  isSingleAd = false,
+  budget,
+  days,
+  age,
+  platforms,
+  year = 2024,
+  months = [5, 7],
+  currency = "USD"
+) => {
   try {
     const response = await axios.post("http://localhost:3001/generate-ad", {
-      isSingleAd,
-      budget,
-      currency,
-      platforms,
       description,
       tag,
+      isSingleAd,
+      budget,
+      days,
+      age,
+      platforms,
       year,
       months,
+      currency,
     });
     return response.data;
   } catch (error) {
@@ -73,12 +77,12 @@ const generateAd = async ({
   }
 };
 
-const regeneratePart = async (part, platform, promt, tag) => {
+const regeneratePart = async (ad, part, platform, tag) => {
   try {
     const response = await axios.post("http://localhost:3001/regenerate-part", {
+      ad,
       part,
       platform,
-      promt,
       tag,
     });
     return response.data;
@@ -98,8 +102,7 @@ const saveAd = async (ad) => {
     console.error(error);
     return null;
   }
-
-}
+};
 
 export {
   getTags,
@@ -108,5 +111,5 @@ export {
   getAds,
   generateAd,
   regeneratePart,
-  saveAd
+  saveAd,
 };

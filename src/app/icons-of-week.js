@@ -1,10 +1,9 @@
 "use client";
 import { Instagram, Facebook, Twitter } from "lucide-react";
+import { useState, useEffect } from "react";
 
-const { useState, useEffect } = require("react");
-
-const IconsOfWeek = ({ value }) => {
-  const [arr, setArr] = useState([]);
+const IconsOfWeek = ({ value, onChangeCallback }) => {
+  const [selectedDays, setSelectedDays] = useState([]);
 
   useEffect(() => {
     let initialArr = [];
@@ -20,16 +19,25 @@ const IconsOfWeek = ({ value }) => {
     setSelectedDays(initialArr);
   }, [value]);
 
-  const [selectedDays, setSelectedDays] = useState(arr);
-  const Days = [<Instagram />, <Facebook />, <Twitter />];
+  const Days = [
+    <Instagram key="instagram" />,
+    <Facebook key="facebook" />,
+    <Twitter key="twitter" />,
+  ];
 
   const toggleDaySelection = (index) => {
     setSelectedDays((prevSelectedDays) => {
-      if (prevSelectedDays.includes(index)) {
-        return prevSelectedDays.filter((dayIndex) => dayIndex !== index);
-      } else {
-        return [...prevSelectedDays, index];
-      }
+      const newSelectedDays = prevSelectedDays.includes(index)
+        ? prevSelectedDays.filter((dayIndex) => dayIndex !== index)
+        : [...prevSelectedDays, index];
+
+      // onChangeCallback'i burada çağır
+      const newValue = newSelectedDays.map((dayIndex) =>
+        dayIndex === 0 ? "Instagram" : dayIndex === 1 ? "Facebook" : "Twitter"
+      );
+      onChangeCallback(newValue);
+
+      return newSelectedDays;
     });
   };
 
@@ -56,10 +64,10 @@ const IconsOfWeek = ({ value }) => {
   };
 
   return (
-    <div className="flex space-x-2 ">
+    <div className="flex space-x-2">
       {Days.map((day, index) => (
         <DayComponent
-          key={day}
+          key={index} // burada index'i key olarak kullanabiliriz
           day={day}
           dayIndex={index}
           isSelected={selectedDays.includes(index)}
@@ -69,6 +77,4 @@ const IconsOfWeek = ({ value }) => {
   );
 };
 
-module.exports = {
-  IconsOfWeek,
-};
+export default IconsOfWeek;
