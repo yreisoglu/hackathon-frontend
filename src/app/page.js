@@ -139,11 +139,11 @@ export default function Home() {
       ),
     },
     {
-      title: "Enter description",
+      title: "Enter Description",
       content: (
         <div className="mt-5">
           <TextArea
-            placeholder="Enter description for your product"
+            placeholder="Enter Description for your product"
             autoSize={{
               minRows: 10,
               maxRows: 14,
@@ -222,7 +222,7 @@ export default function Home() {
       ),
     },
     {
-      title: "Edit ads template",
+      title: "Edit Ad Template",
       content: (
         <div className="mt-5 w-full flex justify-around">
           {generateAdResponse?.Facebook && (
@@ -330,7 +330,7 @@ export default function Home() {
 
       <TableAntD />
       <Modal
-        title="Create New Ads"
+        title="Create New Ad"
         open={isModalOpen}
         onCancel={handleCancel}
         footer={null}

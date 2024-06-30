@@ -19,7 +19,7 @@ const ApexChart = ({ isRed, value, totalValue, nonPercentage }) => {
       type: "donut",
     },
     colors: isRed ? ["#FF6F61", "#D3D3D3"] : ["#40E0D0", "#D3D3D3"],
-    labels: ["Tag Data", "Other Adds"],
+    labels: ["Tag Data", "Other Ads"],
 
     plotOptions: {
       pie: {
