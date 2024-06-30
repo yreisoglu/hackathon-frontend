@@ -1,5 +1,4 @@
-// components/ApexChart.js
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 const ReactApexChart = dynamic(() => import("react-apexcharts"), {
@@ -10,7 +9,12 @@ const ApexChart = ({ isRed, value, totalValue, nonPercentage }) => {
   const [series, setSeries] = useState(
     totalValue ? [value, totalValue - value] : [value, 100 - value]
   );
-  const [options, setOptions] = useState({
+
+  useEffect(() => {
+    setSeries(totalValue ? [value, totalValue - value] : [value, 100 - value]);
+  }, [value, totalValue]);
+
+  const options = {
     chart: {
       type: "donut",
     },
@@ -84,7 +88,7 @@ const ApexChart = ({ isRed, value, totalValue, nonPercentage }) => {
         },
       },
     ],
-  });
+  };
 
   return (
     <div>

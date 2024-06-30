@@ -1,24 +1,44 @@
 "use client";
-import { Button, Modal, Steps, Select, Input } from "antd";
-
+import { Button, Modal, Steps, Select, Input, Card } from "antd";
+import { useEffect, useState } from "react";
 import TableAntD from "../components/table/table";
-import { useState } from "react";
 import DonutChart from "@/components/charts/donutChart";
 import { DaysOfWeek } from "./days-of-week";
+import Slider from "@/components/slider/slider";
+import SliderSingle from "@/components/slider/sliderSingle";
+import { IconsOfWeek } from "./icons-of-week";
+import { getTags, postDescriptionOutput, postTagOutput } from "@/apis/apis";
+import { FacebookTemp } from "@/components/adds/facebook";
 const { TextArea } = Input;
 
 export default function Home() {
-  const chartResponse = {
-    totalBudget: 270000,
-    currency: "TL",
-    budget: 165000,
-    conversionRate: 9,
-    ctr: 56,
-    engagementRate: 13,
-  };
-
+  const [tags, setTags] = useState([]);
+  const [tagStatistics, setTagStatistics] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState(null);
+  const [description, setDescription] = useState("");
+  const [descriptionResponse, setDescriptionResponse] = useState({});
+
+  useEffect(() => {
+    const fetchTags = async () => {
+      const fetchedTags = await getTags();
+      setTags(fetchedTags);
+    };
+
+    fetchTags();
+  }, []);
+
+  useEffect(() => {
+    if (selectedTag) {
+      const fetchTagOutput = async () => {
+        const result = await postTagOutput(selectedTag);
+        setTagStatistics(result);
+        console.log(result);
+      };
+
+      fetchTagOutput();
+    }
+  }, [selectedTag]);
 
   const showModal = () => {
     setIsModalOpen(true);
@@ -29,7 +49,11 @@ export default function Home() {
   };
 
   const handleSelectChange = (value) => {
-    setSelectedTag(value); // Seçilen değeri güncelle
+    setSelectedTag(value);
+  };
+
+  const handleChange = (event) => {
+    setDescription(event.target.value);
   };
 
   const steps = [
@@ -49,59 +73,37 @@ export default function Home() {
                 .toLowerCase()
                 .localeCompare((optionB?.label ?? "").toLowerCase())
             }
-            options={[
-              {
-                value: "1",
-                label: "Shoes",
-              },
-              {
-                value: "2",
-                label: "Phone",
-              },
-              {
-                value: "3",
-                label: "Bag",
-              },
-              {
-                value: "4",
-                label: "Phone",
-              },
-              {
-                value: "5",
-                label: "Watch",
-              },
-              {
-                value: "6",
-                label: "Laptop",
-              },
-            ]}
+            options={tags.map((tag) => ({
+              value: tag,
+              label: tag,
+            }))}
             value={selectedTag}
             onChange={handleSelectChange}
           />
-          {selectedTag ? (
+          {selectedTag && tagStatistics ? (
             <div className=" flex items-center flex-col mt-10">
               <div className="flex flex-col items-center">
                 <p className="text-base text-gray-500">Budget</p>
                 <DonutChart
                   nonPercentage={true}
-                  value={chartResponse.budget}
-                  totalValue={chartResponse.totalBudget}
+                  value={tagStatistics.budget}
+                  totalValue={tagStatistics.totalBudget}
                   isRed={true}
                 />
               </div>
 
               <div className="w-full flex items-center space-x-6  mt-10">
                 <div className="flex flex-col items-center">
-                  <p className="text-base text-gray-500">Convension Rate</p>
-                  <DonutChart value={chartResponse.conversionRate} text />
-                </div>{" "}
+                  <p className="text-base text-gray-500">Conversion Rate</p>
+                  <DonutChart value={tagStatistics.conversionRate} text />
+                </div>
                 <div className="flex flex-col items-center">
                   <p className="text-base text-gray-500">Clickthrough Rate</p>
-                  <DonutChart value={chartResponse.ctr} />
+                  <DonutChart value={tagStatistics.ctr} />
                 </div>
                 <div className="flex flex-col items-center">
                   <p className="text-base text-gray-500">Engagement Rate</p>
-                  <DonutChart value={chartResponse.engagementRate} />
+                  <DonutChart value={tagStatistics.engagementRate} />
                 </div>
               </div>
             </div>
@@ -121,6 +123,8 @@ export default function Home() {
               minRows: 10,
               maxRows: 14,
             }}
+            value={description}
+            onChange={handleChange}
           />
         </div>
       ),
@@ -128,18 +132,85 @@ export default function Home() {
     {
       title: "Review Suggestions",
       content: (
-        <div className="mt-5">
-          <div>
-            <DaysOfWeek />
+        <div className="mt-5 w-full space-y-8">
+          <div className="w-full flex items-start justify-between">
+            <div className="relative w-2/5">
+              <Slider value={descriptionResponse?.targetAudienceAge?.value} />
+            </div>
+            <Card
+              size="small"
+              title="Suggested ages"
+              style={{
+                width: 500,
+              }}
+            >
+              <p>{descriptionResponse?.targetAudienceAge?.comment}</p>
+            </Card>
           </div>
+          <div className="w-full flex items-start justify-between">
+            <div className="relative w-2/5">
+              <SliderSingle value={descriptionResponse?.budget?.value} />
+            </div>
+            <Card
+              size="small"
+              title="Suggested budget"
+              style={{
+                width: 500,
+              }}
+            >
+              <p>{descriptionResponse?.budget?.comment}</p>
+            </Card>
+          </div>
+          <div className="w-full flex items-start justify-between">
+            <DaysOfWeek value={descriptionResponse?.days?.value} />
+            <Card
+              size="small"
+              title="Suggested days"
+              style={{
+                width: 500,
+              }}
+            >
+              <p>{descriptionResponse?.days?.comment}</p>
+            </Card>
+          </div>
+          <div className="w-full flex items-start justify-between">
+            <IconsOfWeek value={descriptionResponse?.platforms?.value} />
+            <Card
+              size="small"
+              title="Suggested platforms"
+              style={{
+                width: 500,
+              }}
+            >
+              <p>{descriptionResponse?.platforms?.comment}</p>
+            </Card>
+          </div>
+        </div>
+      ),
+    },
+    {
+      title: "Edit add template",
+      content: (
+        <div className="mt-5">
+          <FacebookTemp />
         </div>
       ),
     },
   ];
   const [current, setCurrent] = useState(0);
 
-  const next = () => {
-    setCurrent(current + 1);
+  const next = async () => {
+    if (current === 1) {
+      console.log(description);
+      try {
+        const response = await postDescriptionOutput(description);
+        setDescriptionResponse(response);
+        console.log(response);
+      } catch (error) {
+        console.error("Error posting description output:", error);
+      }
+    }
+    setCurrent((prevCurrent) => prevCurrent + 1);
   };
   const prev = () => {
     setCurrent(current - 1);
@@ -159,11 +230,11 @@ export default function Home() {
 
       <TableAntD />
       <Modal
-        title="Create New Add"
+        title="Create New Ads"
         open={isModalOpen}
         onCancel={handleCancel}
         footer={null}
-        width={1000}
+        width={steps[current] !== 3 ? 1000 : 1500}
       >
         <Steps current={current} items={items} />
         <div>{steps[current].content}</div>

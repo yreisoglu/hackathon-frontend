@@ -2,8 +2,8 @@
 
 const { useState } = require("react");
 
-const DaysOfWeek = ({ suggestions, isEnabled = false }) => {
-  const [selectedDays, setSelectedDays] = useState([]);
+const DaysOfWeek = ({ value }) => {
+  const [selectedDays, setSelectedDays] = useState(value);
   const Days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   const normalDayColor = "bg-pink-100";
@@ -40,7 +40,7 @@ const DaysOfWeek = ({ suggestions, isEnabled = false }) => {
           key={day}
           day={day}
           dayIndex={index}
-          isSelected={selectedDays.includes(index)}
+          isSelected={selectedDays?.includes(index)}
         />
       ))}
     </div>
