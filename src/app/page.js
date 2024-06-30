@@ -1,5 +1,5 @@
 "use client";
-import { Button, Modal, Steps, Select, Input, Card } from "antd";
+import { Button, Modal, Steps, Select, Input, Card, Checkbox } from "antd";
 import { useEffect, useState } from "react";
 import TableAntD from "../components/table/table";
 import DonutChart from "@/components/charts/donutChart";
@@ -23,6 +23,7 @@ export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState(null);
   const [description, setDescription] = useState("");
+  const [isSingleAd, setIsSingleAd] = useState(false);
   const [descriptionResponse, setDescriptionResponse] = useState({});
 
   useEffect(() => {
@@ -191,6 +192,14 @@ export default function Home() {
               <p>{descriptionResponse?.platforms?.comment}</p>
             </Card>
           </div>
+          <div>
+            <Checkbox
+              onChange={(val) => setIsSingleAd(val.target.checked)}
+              checked={isSingleAd}
+            >
+              Use single ad for all platforms
+            </Checkbox>
+          </div>
         </div>
       ),
     },
@@ -220,7 +229,7 @@ export default function Home() {
     if (current === 1) {
       console.log(description);
       try {
-        const response = await postDescriptionOutput(description);
+        const response = await postDescriptionOutput(description, selectedTag);
         setDescriptionResponse(response);
         console.log(response);
       } catch (error) {
