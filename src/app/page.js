@@ -253,7 +253,6 @@ export default function Home() {
                   platforms,
                 }}
               />
-              <AdData />
             </div>
           )}
           {generateAdResponse?.Instagram && (

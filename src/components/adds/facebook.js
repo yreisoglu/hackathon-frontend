@@ -148,6 +148,11 @@ const FacebookTemp = ({ data, prevDataObj }) => {
             </div>
           )}
         </div>
+        <img
+          className="w-[400px] object-cover"
+          src="/facebook-footer.jpeg"
+          alt="Google Ads"
+        />
       </div>
     </div>
   );
