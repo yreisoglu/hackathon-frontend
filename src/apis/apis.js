@@ -1,5 +1,15 @@
 import axios from "axios";
 
+const getAds = async () => {
+  try {
+    const response = await axios.get("http://localhost:3001/ads");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching data:", error);
+    return null;
+  }
+};
+
 const getTags = async () => {
   try {
     const response = await axios.get("http://localhost:3001/tags");
@@ -33,4 +43,4 @@ const postDescriptionOutput = async (description) => {
     return null;
   }
 };
-export { getTags, postTagOutput, postDescriptionOutput };
+export { getTags, postTagOutput, postDescriptionOutput, getAds };

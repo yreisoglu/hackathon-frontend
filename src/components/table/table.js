@@ -1,26 +1,28 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Space, Table, Tag } from "antd";
+import { getAds } from "@/apis/apis";
+import { Facebook, Instagram, Twitter } from "lucide-react";
+import { render } from "react-dom";
+const months = {
+  1: "Jan",
+  2: "Feb",
+  3: "Mar",
+  4: "Apr",
+  5: "May",
+  6: "Jun",
+  7: "Jul",
+  8: "Aug",
+  9: "Sep",
+  10: "Oct",
+  11: "Nov",
+  12: "Dec",
+};
+
 const columns = [
   {
-    title: "PLATFORM",
-    dataIndex: "platform",
-    key: "platform",
-    render: (text) => <a>{text}</a>,
-  },
-  {
-    title: "ACCOUNT NAME",
-    dataIndex: "account_name",
-    key: "account_name",
-  },
-  {
-    title: "ACCOUNT ID",
-    dataIndex: "account_id",
-    key: "account_id",
-  },
-  {
-    title: "ACCOUNT STATUS",
-    key: "account_status",
-    dataIndex: "account_status",
+    title: "TAGS",
+    key: "tags",
+    dataIndex: "tags",
     render: (_, { tags }) => (
       <>
         {tags.map((tag) => {
@@ -38,76 +40,90 @@ const columns = [
     ),
   },
   {
-    title: "BALANCE",
-    dataIndex: "balance",
-    key: "balance",
+    title: "CTR",
+    key: "ctr",
+    dataIndex: "ctr",
+    render: (text) => <span>{text}</span>,
   },
   {
-    title: "TIMEZONE",
-    dataIndex: "timezone",
-    key: "timezone",
+    title: "CONVERSION RATE",
+    key: "conversionRate",
+    dataIndex: "conversionRate",
+    render: (text) => <span>{text}%</span>,
   },
   {
-    title: "Actions",
-    key: "actions",
-    render: (_, record) => (
-      <Space size="middle">
-        <a>+Add Balance</a>
-      </Space>
-    ),
+    title: "ENGAGEMENT RATE",
+    key: "engagementRate",
+    dataIndex: "engagementRate",
+    render: (text) => <span>{text}%</span>,
+  },
+  {
+    title: "IMPRESSIONS",
+    key: "impressions",
+    dataIndex: "impressions",
+    render: (text) => <span>{text}%</span>,
+  },
+  {
+    title: "BUDGET",
+    dataIndex: "budget",
+    key: "budget",
+    render: (text) => <span>{text}$</span>,
+  },
+  {
+    title: "DATE",
+    dataIndex: "schedule",
+    key: "schedule",
+    render: (schedule) => {
+      return (
+        <span>
+          {schedule.months.map((month, index) => {
+            if (index === 0) {
+              return <span>{months[month]}-</span>;
+            } else if (index === schedule.months.length - 1) {
+              return <span>{months[month]}</span>;
+            }
+          })}
+          <span> / </span>
+          <span>{schedule.year}</span>
+        </span>
+      );
+    },
+  },
+  {
+    title: "PLATFORMS",
+    dataIndex: "platforms",
+    key: "platforms",
+    render: (platforms) => {
+      platforms = platforms.sort((a, b) => a.localeCompare(b));
+      return (
+        <Space>
+          {platforms.map((platform) => {
+            switch (platform) {
+              case "Facebook":
+                return <Facebook className="text-blue-600" />;
+              case "Instagram":
+                return <Instagram className="text-pink-400" />;
+              case "Twitter":
+                return <Twitter className="text-blue-400" />;
+              default:
+                return null;
+            }
+          })}
+        </Space>
+      );
+    },
   },
 ];
-const data = [
-  {
-    platform: "1",
-    account_name: "John Brown",
-    account_id: 32,
-    address: "New York No. 1 Lake Park",
-    tags: ["nice", "developer"],
-    account_status: "Approved",
-    balance: "$89.99",
-    timezone: "Europe/Istanbul",
-  },
-  {
-    platform: "1",
-    account_name: "John Brown",
-    account_id: 32,
-    address: "New York No. 1 Lake Park",
-    tags: ["nice", "developer"],
-    account_status: "Approved",
-    balance: "$89.99",
-    timezone: "Europe/Istanbul",
-  },
-  {
-    platform: "1",
-    account_name: "John Brown",
-    account_id: 32,
-    address: "New York No. 1 Lake Park",
-    tags: ["nice", "developer"],
-    account_status: "Approved",
-    balance: "$89.99",
-    timezone: "Europe/Istanbul",
-  },
-  {
-    platform: "1",
-    account_name: "John Brown",
-    account_id: 32,
-    address: "New York No. 1 Lake Park",
-    tags: ["nice", "developer"],
-    account_status: "Approved",
-    balance: "$89.99",
-    timezone: "Europe/Istanbul",
-  },
-  {
-    platform: "1",
-    account_name: "John Brown",
-    account_id: 32,
-    address: "New York No. 1 Lake Park",
-    tags: ["nice", "developer"],
-    account_status: "Approved",
-    balance: "$89.99",
-    timezone: "Europe/Istanbul",
-  },
-];
-const TableAntD = () => <Table columns={columns} dataSource={data} />;
+
+const TableAntD = () => {
+  const [ads, setAds] = useState([]);
+  useEffect(() => {
+    const fetchAds = async () => {
+      const ads = await getAds();
+      setAds(ads);
+    };
+    fetchAds();
+  }, []);
+  return <Table columns={columns} dataSource={ads} />;
+};
 export default TableAntD;
