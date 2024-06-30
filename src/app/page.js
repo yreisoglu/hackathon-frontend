@@ -13,6 +13,8 @@ import {
   InstaTemp,
   TwitterTemp,
 } from "@/components/adds/facebook";
+import { Instagram, Facebook, Twitter } from "lucide-react";
+
 const { TextArea } = Input;
 
 export default function Home() {
@@ -196,9 +198,18 @@ export default function Home() {
       title: "Edit ads template",
       content: (
         <div className="mt-5 w-full flex justify-around">
-          <FacebookTemp />
-          <InstaTemp />
-          <TwitterTemp />
+          <div className="flex flex-col items-center ">
+            <Facebook className="w-[30px] mb-4 text-blue-600" />
+            <FacebookTemp />
+          </div>
+          <div className="flex flex-col items-center ">
+            <Instagram className="w-[30px] mb-4 text-pink-400" />
+            <InstaTemp />
+          </div>
+          <div className="flex flex-col items-center ">
+            <Twitter className="w-[30px] mb-4 text-blue-400" />
+            <TwitterTemp />
+          </div>
         </div>
       ),
     },

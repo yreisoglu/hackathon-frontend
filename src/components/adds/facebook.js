@@ -57,7 +57,7 @@ const FacebookTemp = () => {
           </div>
           <img
             className="w-[400px] h-[400px] object-cover"
-            src="https://www.wordstream.com/wp-content/uploads/2021/07/persuasive-ads-coca-cola-1.jpg"
+            src="https://img.pikbest.com/origin/10/14/63/523pIkbEsTeaD.jpg!w700wp"
             alt="Google Ads"
           />
         </div>
@@ -118,7 +118,7 @@ const InstaTemp = () => {
           </div>
           <img
             className="w-[400px] h-[400px] object-cover"
-            src="https://www.wordstream.com/wp-content/uploads/2021/07/persuasive-ads-coca-cola-1.jpg"
+            src="https://img.pikbest.com/origin/10/14/63/523pIkbEsTeaD.jpg!w700wp"
             alt="Google Ads"
           />
           <img
@@ -180,9 +180,7 @@ const TwitterTemp = () => {
       <div className="w-[400px] bg-cover bg-center border-2 bg-black">
         {!edit ? (
           <div className="w-full flex justify-between space-x-3  p-2">
-            <p className="text-base font-semibold font-light text-white mb-2">
-              {value}
-            </p>
+            <p className="text-base   text-white mb-2">{value}</p>
             <div className="flex flex-col items-center space-y-1">
               <PencilLine
                 onClick={() => setEdit(true)}
@@ -220,7 +218,7 @@ const TwitterTemp = () => {
           </div>
           <img
             className="w-[380px] h-[380px] object-cover mb-[100px] rounded-lg"
-            src="https://www.wordstream.com/wp-content/uploads/2021/07/persuasive-ads-coca-cola-1.jpg"
+            src="https://img.pikbest.com/origin/10/14/63/523pIkbEsTeaD.jpg!w700wp"
             alt="Google Ads"
           />
         </div>
