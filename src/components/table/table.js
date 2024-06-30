@@ -43,7 +43,7 @@ const columns = [
     title: "CTR",
     key: "ctr",
     dataIndex: "ctr",
-    render: (text) => <span>{text}</span>,
+    render: (text) => <span>{text}%</span>,
   },
   {
     title: "CONVERSION RATE",
@@ -61,7 +61,7 @@ const columns = [
     title: "IMPRESSIONS",
     key: "impressions",
     dataIndex: "impressions",
-    render: (text) => <span>{text}%</span>,
+    render: (text) => <span>{text}</span>,
   },
   {
     title: "BUDGET",

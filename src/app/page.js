@@ -8,7 +8,11 @@ import Slider from "@/components/slider/slider";
 import SliderSingle from "@/components/slider/sliderSingle";
 import { IconsOfWeek } from "./icons-of-week";
 import { getTags, postDescriptionOutput, postTagOutput } from "@/apis/apis";
-import { FacebookTemp } from "@/components/adds/facebook";
+import {
+  FacebookTemp,
+  InstaTemp,
+  TwitterTemp,
+} from "@/components/adds/facebook";
 const { TextArea } = Input;
 
 export default function Home() {
@@ -189,10 +193,12 @@ export default function Home() {
       ),
     },
     {
-      title: "Edit add template",
+      title: "Edit ads template",
       content: (
-        <div className="mt-5">
+        <div className="mt-5 w-full flex justify-around">
           <FacebookTemp />
+          <InstaTemp />
+          <TwitterTemp />
         </div>
       ),
     },
@@ -234,7 +240,7 @@ export default function Home() {
         open={isModalOpen}
         onCancel={handleCancel}
         footer={null}
-        width={steps[current] !== 3 ? 1000 : 1500}
+        width={current === 3 ? 1500 : 1000}
       >
         <Steps current={current} items={items} />
         <div>{steps[current].content}</div>
