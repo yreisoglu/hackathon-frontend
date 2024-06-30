@@ -32,16 +32,20 @@ const postTagOutput = async (tag) => {
   }
 };
 
-const postDescriptionOutput = async (description, tag) => {
+const postDescriptionOutput = async (description, tag, setLoading0) => {
   try {
+    setLoading0(true);
     const response = await axios.post("http://localhost:3001/suggest", {
       description,
       tag,
     });
     return response.data;
   } catch (error) {
+    setLoading0(false);
     console.error("Error posting data:", error);
     return null;
+  } finally {
+    setLoading0(false);
   }
 };
 
@@ -55,9 +59,11 @@ const generateAd = async (
   platforms,
   year = 2024,
   months = [5, 7],
-  currency = "USD"
+  currency = "USD",
+  setLoading
 ) => {
   try {
+    setLoading(true);
     const response = await axios.post("http://localhost:3001/generate-ad", {
       description,
       tag,
@@ -72,8 +78,11 @@ const generateAd = async (
     });
     return response.data;
   } catch (error) {
+    setLoading(false);
     console.error(error);
     return null;
+  } finally {
+    setLoading(false);
   }
 };
 

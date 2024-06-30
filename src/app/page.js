@@ -1,5 +1,14 @@
 "use client";
-import { Button, Modal, Steps, Select, Input, Card, Checkbox } from "antd";
+import {
+  Button,
+  Modal,
+  Steps,
+  Select,
+  Input,
+  Card,
+  Checkbox,
+  Spin,
+} from "antd";
 import { useEffect, useState } from "react";
 import TableAntD from "../components/table/table";
 import DonutChart from "@/components/charts/donutChart";
@@ -19,6 +28,8 @@ import {
   TwitterTemp,
 } from "@/components/adds/facebook";
 import { Instagram, Facebook, Twitter } from "lucide-react";
+import { LoadingOutlined } from "@ant-design/icons";
+import AdData from "@/components/adData";
 
 const { TextArea } = Input;
 
@@ -37,6 +48,8 @@ export default function Home() {
   const [days, setDays] = useState([]);
   const [platforms, setPlatforms] = useState([]);
 
+  const [loading0, setLoading0] = useState(false);
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     const fetchTags = async () => {
       const fetchedTags = await getTags();
@@ -240,6 +253,7 @@ export default function Home() {
                   platforms,
                 }}
               />
+              <AdData />
             </div>
           )}
           {generateAdResponse?.Instagram && (
@@ -286,7 +300,11 @@ export default function Home() {
     if (current === 1) {
       console.log(description);
       try {
-        const response = await postDescriptionOutput(description, selectedTag);
+        const response = await postDescriptionOutput(
+          description,
+          selectedTag,
+          setLoading0
+        );
         setDescriptionResponse(response);
         console.log(response);
       } catch (error) {
@@ -302,7 +320,11 @@ export default function Home() {
           budget,
           days,
           age,
-          platforms
+          platforms,
+          2024,
+          [5, 7],
+          "USD",
+          setLoading
         );
         setGenerateAdResponse(response);
         console.log(response);
@@ -336,34 +358,50 @@ export default function Home() {
         footer={null}
         width={current === 3 ? 1500 : 1000}
       >
-        <Steps current={current} items={items} />
-        <div>{steps[current].content}</div>
-        <div
-          style={{
-            marginTop: 24,
-          }}
-        >
-          {current < steps.length - 1 && (
-            <Button type="primary" onClick={() => next()}>
-              Next
-            </Button>
-          )}
-          {current === steps.length - 1 && (
-            <Button type="primary" onClick={() => handleCancel()}>
-              Done
-            </Button>
-          )}
-          {current > 0 && (
-            <Button
+        {loading ? (
+          <div className="p-6 flex justify-center">
+            <Spin indicator={<LoadingOutlined spin />} size="large" />
+            <p className="mt-2 text-blue-600">AI is generating the ad...</p>
+          </div>
+        ) : loading0 ? (
+          <div className="p-6 flex justify-center">
+            <Spin indicator={<LoadingOutlined spin />} size="large" />
+            <p className="mt-2 text-blue-600">
+              AI is generating the suggestions...
+            </p>
+          </div>
+        ) : (
+          <>
+            <Steps current={current} items={items} />
+            <div>{steps[current].content}</div>
+            <div
               style={{
-                margin: "0 8px",
+                marginTop: 24,
               }}
-              onClick={() => prev()}
             >
-              Previous
-            </Button>
-          )}
-        </div>
+              {current < steps.length - 1 && (
+                <Button type="primary" onClick={() => next()}>
+                  Next
+                </Button>
+              )}
+              {current === steps.length - 1 && (
+                <Button type="primary" onClick={() => handleCancel()}>
+                  Done
+                </Button>
+              )}
+              {current > 0 && (
+                <Button
+                  style={{
+                    margin: "0 8px",
+                  }}
+                  onClick={() => prev()}
+                >
+                  Previous
+                </Button>
+              )}
+            </div>
+          </>
+        )}
       </Modal>
     </div>
   );
